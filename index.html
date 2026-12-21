@@ -7,7 +7,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         body {
             --bg-primary: #FAF8F5;
@@ -845,7 +844,7 @@
                         <span style="font-size: 0.8rem; color: var(--text-muted);">元の参考URLが登録されています。</span>
                     </div>
                 </div>
-                <a id="view-source-link" href="#" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem; text-decoration: none; box-shadow: none; display: inline-flex; align-items: center; gap: 0.3rem;">参考リンクを開く ↗</a>
+                <a id="view-source-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem; text-decoration: none; box-shadow: none; display: inline-flex; align-items: center; gap: 0.3rem;">参考リンクを開く ↗</a>
             </div>
 
             <h2 id="view-title" style="font-size: 1.8rem; margin-bottom: 0.8rem; color: var(--text-main);"></h2>
@@ -869,7 +868,7 @@
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-                <a id="view-yt-link" href="#" target="_blank" style="color: var(--link-color); text-decoration: none;">🔗 元のYouTube動画をブラウザで開く ↗</a>
+                <a id="view-yt-link" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--link-color); text-decoration: none;">🔗 元のYouTube動画をブラウザで開く ↗</a>
                 <button class="btn btn-primary" onclick="openEditFromView()">✏ レシピを編集する</button>
             </div>
         </div>
@@ -1508,12 +1507,6 @@
         }
 
         /* Utilities */
-        function extractYouTubeId(url) {
-            if (!url) return null;
-            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
-            return match ? match[1] : null;
-        }
-
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
